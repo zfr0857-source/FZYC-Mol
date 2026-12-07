@@ -1,0 +1,4 @@
+task,representation,K,budget,split_seed,model_seed,path_a,path_b,case_type,delta_auc_b_minus_a,delta_hits,entered_slots,ranking_pair_key,label__entered,label__exited,label__shared,n__entered,n__exited,n__shared,hits_before,hits_after
+CYP3A4_TDI,Morgan512,8,50,11,2027,1,11,near_auc_large_hit,-0.0019818698897974,5,12,CYP3A4_TDI|Morgan512|2027|50|18|30,12,7,33,12,12,38,40,45
+CYP2D6_TDI,Morgan512,8,50,37,2039,4,6,different_auc_equal_hits,0.0102390224251376,0,20,CYP2D6_TDI|Morgan512|2039|50|26|22,3,3,11,20,20,30,14,14
+CYP2D6_TDI,Morgan512,8,50,11,2029,2,6,large_list_change_equal_hits,0.0070498187189472,0,16,CYP2D6_TDI|Morgan512|2029|50|30|22,2,2,11,16,16,34,13,13
