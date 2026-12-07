@@ -1,0 +1,53 @@
+{
+  "locked_utc": "2026-12-06T05:00:47.028620+00:00",
+  "scope": "retrospective reanalysis of adjudicated historical CYP panels; lock before new strategies, thresholds, paths and bootstrap outcomes; no original preregistration claim",
+  "candidate_priority": "smallest original registry candidate_id for equal utility, then lexicographic molecule_id for tied probabilities",
+  "historical_replay": "statistic computed from fully archived inner ROC-AUC and held-out molecular probabilities, frozen primary and measurable masks",
+  "selectors": {
+    "S0": "arithmetic mean inner-fold ROC-AUC",
+    "S1": "arithmetic mean inner-fold Average Precision",
+    "S2": "inner-fold fixed proportion positive hits, average across folds at each corresponding budget",
+    "S3": "mean exact BEDROC(alpha=20) under deterministic ranking",
+    "S4": "mean inner-fold ROC-AUC minus 0.5 times sample SD of fold ROC-AUC",
+    "S5": "equal-probability mean of the top 3 by S0, no test calibration",
+    "S6": "nearest development positive Morgan-512 radius 2 Tanimoto; exact ID tie order",
+    "S7": "exact hypergeometric expected hits and metrics, no single random list implied"
+  },
+  "budget": [
+    20,
+    50,
+    100
+  ],
+  "inner_mapping": "For each fold use ceil(heldout_budget / evaluation_panel_n * inner_fold_n), capped at fold n, using only evaluated cohort size, not labels or outcomes.",
+  "refit_cache_gate": "Use released cache only if identity, source version, features, model seeds, fit role and model config are same. If a Linux inner rerun has score drift above 1e-7 use coherent regenerated outer bank for new selectors, preserve historical archived exact replay.",
+  "matched_path_extra_seeds": [
+    20261206021,
+    20261206022,
+    20261206023,
+    20261206024,
+    20261206025
+  ],
+  "path_generation": "Separate non-core permutations within each family applied to existing 28-path positions; preserve common base, nesting, membership degree, per-role marginal counts, quota; retain all generated design seeds. This tests member assignment to an isomorphic path incidence design.",
+  "auc_thresholds": [
+    1e-12,
+    0.001,
+    0.005,
+    0.01
+  ],
+  "hit_thresholds": [
+    1,
+    3,
+    5
+  ],
+  "threshold_rule": "strictly greater than AUC threshold and at least hit threshold; always divide by full pair count and additionally by eligible paired metric changes",
+  "bootstrap": {
+    "seed": 2026120617,
+    "replicates": 2000,
+    "unit": "scaffold with acyclic parent fallback, one common scaffold draw per task and molecule panel for all paths, models, reps, and masks",
+    "weights": "Multinomial scaffold draw counts applied to weighted AUC. Top-B contains only distinct molecules from drawn positive-weight scaffolds with fixed predictions and lexical tie-breaking; compound never occupies multiple seats.",
+    "alternative": "80% scaffold subsample without replacement, weighted AUC then all weights 1; 2000 replicates. Compare robustness, not same sampling estimand.",
+    "interval": "Pointwise percentile and simultaneous 8-stratum max-absolute-deviation bands (fixed selected models; recenter around observed point explicitly). 378 path pairs and 30 conditions depend on shared panel; no binomial independent interpretation."
+  },
+  "case_rule": "Keep frozen cases and lexicographically first eligible negative AUC, positive yield pair under each stratum, at original thresholds. Complete pair and entry/exit identities retained.",
+  "ground_truth_lock": "Preserve the frozen CYP3A4 Morgan512 K8 Top-50 1 µM sign orientation. No same-definition TDI independence claim for AID884/891."
+}
