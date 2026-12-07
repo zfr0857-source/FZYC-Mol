@@ -1,0 +1,14 @@
+{
+  "frozen_utc": "2026-11-19T14:31:14.720851+00:00",
+  "raw": "214 ordered float64 graph descriptors, noFpDensityMorgan1/2/3, no conformers, remove explicit stereo tags only for features; keep source identity and labels",
+  "errors": "Per-cell descriptor exception/NaN/Inf to NaN with named ledger; invalid SMILES or entirely missing molecule halts; no dropping/replacing samples",
+  "imputation": "Training-role median per column, keep_empty_features=True, no indicators, all-empty columns0",
+  "scaling": "StandardScaler(with_mean=True,with_std=True) fit on same role-imputed training rows only, applied to all32 candidates",
+  "unsupported_columns": "Keep214 slots; training-allmissing or training-constant columns forced0 in validation/external transform too",
+  "no_feature_selection": "No supervised feature screening, PCA, feature pruning, test-based clipping, target encoding or learned descriptor selection",
+  "no_global_fit": "Never learn medians/scales on all development rows before inner-CV; no validation/external statistics",
+  "unique_preprocessor_states": 62,
+  "real_preprocessing_fits_authorized_now": 0,
+  "candidate_pipeline_identity": "representation+frozen preprocessor+algorithm params+training randomness. Same numeric learner config is not same fitted model or same effective regularization across representations",
+  "numerical_stop": "After transform nonfinite or abs>float32max: stop, preserve error and seek explicit protocol revision; never autochange models or thresholds"
+}
