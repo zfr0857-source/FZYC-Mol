@@ -1,0 +1,69 @@
+{
+  "locked_utc": "2026-12-06T04:50:36.812263+00:00",
+  "status": "new simulation analysis lock, not original preregistration",
+  "master_seed": 2026120601,
+  "replicates": 1000,
+  "audit_seeds_per_replicate": 10,
+  "prefixes": [
+    4,
+    8,
+    16,
+    32
+  ],
+  "scenarios": {
+    "S1_equal": "all candidates have population utility 0.68",
+    "S2_gain": "prefix expansion introduces improvements at indices 4, 8 and 16",
+    "S3_redundancy": "four repeated utility strata; extra candidates are noisy variants of the four originals",
+    "S4_gain_noisy_selection": "S2 with A noise multiplied by sqrt(K/4)",
+    "S5_family_structure": "cyclic four families with high intra-family common noise and improvements at prefix boundaries",
+    "S6_reference_shift": "S2 with B and other-seed C varying by low reference sample size or systematic shift in B"
+  },
+  "A_effective_n": [
+    60,
+    240
+  ],
+  "B_effective_n": [
+    40,
+    240
+  ],
+  "C_effective_n": 240,
+  "within_family_noise_correlation": [
+    0.25,
+    0.85
+  ],
+  "gain_grid": [
+    0.01,
+    0.04
+  ],
+  "role_sharing_grid": [
+    0,
+    0.35
+  ],
+  "B_shift_S6_grid": [
+    0,
+    -0.06
+  ],
+  "DGP": "Unbounded Gaussian estimates of a bounded population utility vector, SD 0.30/sqrt(n); diagnostic utility experiment, not a chemistry or ROC-AUC generator. Common family effects share noise across candidates. Shared scenario also reuses a candidate-specific target noise component across repeated C samples and into A and B. Standardized innovations retain the declared marginal variance.",
+  "truth": "max full minus max prefix; max prefix minus truth of the candidate selected on A; their sum. Truth computed from the population vector per replicate, always paired with the same A selection across reference methods.",
+  "comparators": {
+    "R0": "full and prefix references selected from mean C utility across the other 9 seeds",
+    "R1": "full and prefix references selected in B within seed; cross-role shared conditions are a stress test of this procedure, not strict independence",
+    "fixed_only": "full B reference estimates total only; separate components not identified",
+    "prefix_only": "prefix B reference estimates selection component only; availability and total not identified",
+    "R2": "full and prefix empirical maxima on C, after-the-fact diagnostic"
+  },
+  "tie_break": "first in exact frozen registry order",
+  "outcomes": [
+    "level_bias",
+    "MAE",
+    "RMSE",
+    "direction recovery for nonzero truth",
+    "false nonzero rate when truth is zero",
+    "Monte Carlo SE across independent replicates",
+    "K32 minus K4 for all reportable components"
+  ],
+  "direction_deadzone": 1e-12,
+  "practical_zero_deadzone": 0.005,
+  "excluded": "no cells; no output-conditioned exclusions",
+  "mcse": "each Monte Carlo replication includes 10 dependent audit seed evaluations; compute MCSE from independent replicate block means"
+}

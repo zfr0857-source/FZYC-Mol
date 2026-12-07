@@ -1,0 +1,47 @@
+{
+  "locked_utc": "2026-12-06T04:55:31.500950+00:00",
+  "scope": "first lock for new canonical-cohort reruns and R1, retrospective audit of previously studied datasets",
+  "manuscript_sha256": "9fac6f972f1d8f74a1a31144f4887ac112e26bf5713c337102af35a6a1149b58",
+  "reference_tag_commit": "85c4ee7ffcf3dbc69a5e98f5e3e4903cb0a04887",
+  "canonical_policy": "Repository Cleanup, largest fragment, uncharge, canonical isomeric SMILES; discard all conflicting groups for binary targets, merge agreeing duplicates and average regression duplicates. CT_TOX only. Source IDs pinned to DeepChem URL and TDC Dataverse file IDs. No performance-based cohort selection.",
+  "endpoints_priority": [
+    "bace",
+    "bbbp",
+    "tdc_pgp_broccatelli",
+    "lipo"
+  ],
+  "seeds": [
+    11,
+    23,
+    37,
+    53,
+    71,
+    83,
+    97,
+    113,
+    127,
+    149
+  ],
+  "model_seeds": "same split seed as historical candidate_specs; seed numpy before per-candidate inner and refit for originally random_state=None solver; one CPU thread. Report as explicit reproducibility change.",
+  "candidates": "32 inherited candidates in exact order and model parameters, set only thread count and explicit RNG control; CPU. Morgan 512 radius 2. No fallback model, no silent candidate drop.",
+  "prefixes": [
+    4,
+    8,
+    16,
+    32
+  ],
+  "utility": {
+    "classification": "ROC-AUC",
+    "regression": "negative RMSE"
+  },
+  "role_split": "three equal-target-size intact-group folds. Scaffold and parent connectivity union; acyclic compounds grouped by parent connectivity as in historical per-structure fallback. B=fold 0, C=fold 1, A=fold 2. One role assignment per seed. A uses 3 group-controlled inner-validation folds. B alone chooses full and prefix references, C evaluation only.",
+  "group_split_algorithm": "Release seeded_stratified_group_balanced for classification and seeded_scaffold_group_kfold for regression, without random fallback.",
+  "feasibility": "Every class needs >= 5 molecules in every scoring/training partition; regressions >=20 observations per relevant partition. Check only label counts, no candidates scored. Keep all feasible seeds; no favorable replacement seeds.",
+  "canonical_nested": "all 10 seeds with 3 outer and 3 inner scaffold group folds, same feature and model specs. Use released make_splits if no random fallback and scaffold+parent held intact, otherwise use preregistered group-balanced split. All candidate and audit units must complete. If exact cohort, input feature vectors, splits and labels match archive, reuse.",
+  "R0": "archived 10-seed LOSO and canonical-cohort counterpart when all nine comparison seeds complete. Strict design additionally compare same-fit other-C-seed reference as sensitivity and mark cross-seed C label exposure.",
+  "R1": "held B rankings applied to frozen A-trained models, including the A-selected model at each K. No A+B refit.",
+  "R2": "C maxima applied post hoc, diagnostic only.",
+  "ties": "exact utility ties use earliest frozen registry order",
+  "uncertainty": "report seed min/max and IQR separately, LOSO of mean separately; historical Table 3 endpoints have 10 correlated seeds. Paired exploratory sign agreement with common seed labels, no independence inference.",
+  "exclude": "invalid molecule/label at fixed cleaning stage, infeasible role count from prespecified rule, or missing source/failed candidate fit. None based on performance."
+}
