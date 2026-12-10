@@ -1,7 +1,10 @@
 """Independently check the extracted release's hash inventory and core arithmetic."""
+from collections import defaultdict
 import csv
+import gzip
 from hashlib import file_digest
 import json
+from math import isclose, fsum
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -9,6 +12,40 @@ ROOT=Path(__file__).resolve().parents[1]
 def read(name):
     with (ROOT/"results"/f"{name}.csv").open(newline="",encoding="utf-8") as f:
         return list(csv.DictReader(f))
+
+def verify_screening_conditions():
+    keys = ("task", "representation", "bank", "K", "budget", "strategy")
+    columns = {"mean_hits": "mean_hits", "mean_roc_auc": "mean_roc_auc",
+               "mean_average_precision": "mean_average_precision",
+               "mean_precision": "mean_precision", "mean_recall": "mean_recall",
+               "mean_enrichment_factor": "mean_enrichment_factor",
+               "path_hit_sd": "mean_condition_path_hit_sd"}
+    groups = defaultdict(dict)
+    with gzip.open(ROOT / "data/screening_conditions.csv.gz", "rt",
+                   newline="", encoding="utf-8") as stream:
+        for row in csv.DictReader(stream):
+            group = groups[tuple(row[key] for key in keys)]
+            condition = int(row["fold_model_condition"])
+            assert condition not in group
+            group[condition] = tuple(float(row[column]) for column in columns)
+
+    means = {}
+    for key, group in groups.items():
+        assert set(group) == set(range(30)), key
+        means[key] = dict(zip(columns.values(), (fsum(v) / 30 for v in zip(*group.values()))))
+    expected = read("screening_strategy_final_results")
+    assert len(means) == len(expected) == 624
+    for row in expected:
+        key = tuple(row[k] for k in keys)
+        values = means[key]
+        baseline = means[key[:-1] + ("S0",)]
+        contrasts = {
+            "delta_mean_hits_vs_S0": values["mean_hits"] - baseline["mean_hits"],
+            "delta_path_hit_sd_vs_S0": values["mean_condition_path_hit_sd"] - baseline["mean_condition_path_hit_sd"],
+        }
+        for name, value in (values | contrasts).items():
+            assert isclose(value, float(row[name]), rel_tol=1e-11, abs_tol=1e-12), (key, name)
+    return len(means)
 
 def verify():
     files={}
@@ -53,6 +90,7 @@ def verify():
     case=read("representative_case_reconciliation")[0]
     assert tuple(int(case[k]) for k in ["n__entered","n__exited","n__shared","label__shared","hits_before","hits_after"])==(12,12,38,33,40,45)
     print(json.dumps({"files_verified":len(files),"fold_gap_rows":len(units),"units_with_exact_cancellation":len(pair),
-                      "strict_reversals":3002,"strategy_checks":len(s),"decision":"PASS"},indent=2))
+                      "strict_reversals":3002,"strategy_checks":len(s),"screening_groups_recomputed":verify_screening_conditions(),
+                      "decision":"PASS"},indent=2))
 if __name__=="__main__":
     verify()
