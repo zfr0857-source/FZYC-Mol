@@ -14,6 +14,9 @@ The check verifies the bundled file hashes and recomputes the reported aggregate
 decomposition, reversal counts, and screening contrasts from frozen statistics.
 The version mapping, strict-reference summary, and simulation scenario means are
 in [results/](results/). See [data/](data/README.md) for the source snapshots and terms.
+The [paper experiment data archive](data/paper_experiment_data.zip) includes the
+historical nine-endpoint candidate scores and the submission's supplementary
+experiment tables. Its table index records the scope and available levels of replay.
 
 ## Run the simulation and refit the canonical models
 
