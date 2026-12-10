@@ -151,12 +151,15 @@ def main():
     parser.add_argument("--workers",type=int,default=6)
     parser.add_argument("--mode",choices=["strict","nested"],required=True)
     parser.add_argument("--tasks",nargs="*",choices=NAMES,default=[])
+    parser.add_argument("--seeds", nargs="+", type=int, choices=CFG["seeds"],
+                        default=CFG["seeds"], help="Select locked seeds for a partial replay.")
     cmd=parser.parse_args()
     tasks=cmd.tasks or (CFG["endpoints_priority"] if cmd.mode=="strict" else NAMES)
     warnings.filterwarnings("ignore",message="X does not have valid feature names")
-    jobs=[(cmd.mode,task,seed) for task in tasks
-          if (ROOT/f"inputs/cohorts/{task}_canonical.csv").exists() for seed in CFG["seeds"]]
-    assert jobs
+    missing = [task for task in tasks if not (ROOT / f"inputs/cohorts/{task}_canonical.csv").is_file()]
+    if missing:
+        parser.error(f"Run dataset_audit.py with the required raw inputs. Missing cohorts: {', '.join(missing)}")
+    jobs = [(cmd.mode, task, seed) for task in dict.fromkeys(tasks) for seed in dict.fromkeys(cmd.seeds)]
     with ProcessPoolExecutor(max_workers=cmd.workers) as ex:
         fut={ex.submit(run,j):j for j in jobs}
         for f in as_completed(fut):
