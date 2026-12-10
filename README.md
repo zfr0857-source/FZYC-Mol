@@ -10,7 +10,10 @@ Run the following from the repository root with Python 3.12.
 python scripts/check_release.py
 ```
 
-The check verifies the bundled file hashes and the reported aggregate decomposition, reversal counts, and screening contrasts.
+The check verifies the bundled file hashes and recomputes the reported aggregate
+decomposition, reversal counts, and screening contrasts from frozen statistics.
+The version mapping, strict-reference summary, and simulation scenario means are
+in [results/](results/). See [data/](data/README.md) for the source snapshots and terms.
 
 ## Run the simulation and refit the canonical models
 
@@ -26,11 +29,11 @@ python replay_project/revision_batch01_core_validation/code/refit_canonical.py -
 python replay_project/revision_batch01_core_validation/code/summarize_refits.py
 ```
 
-The fetcher verifies the exact source bytes. If a provider export differs, place the matching snapshot at the listed filename and rerun the fetcher with `--existing-only`. The selected model and score files are produced under `replay_project/revision_batch01_core_validation/inputs/refits`.
+The fetcher verifies the exact source bytes for all nine canonical endpoints. The manifest selects the matching original or tabular Dataverse export for each file. If a provider export differs, place the matching snapshot at the listed filename and rerun the fetcher with `--existing-only`. For a partial training run, add `--tasks esol --seeds 11` to the nested refit command. The selected model and score files are produced under `replay_project/revision_batch01_core_validation/inputs/refits`.
 
 ## Replay the screening analysis
 
-The aggregate screening checks run with the bundled summaries. To recalculate screening and ranking metrics at the molecule level, first merge the matching prediction banks, split files, and index tables from the author evidence archive into the existing `replay_project/` directory, preserving its paths. Use a disposable copy for this replay so molecule-level outputs stay local.
+The repository includes the OpenADMET source snapshots, the fixed path design, and per-condition screening statistics. The release check uses those statistics to recompute screening means and contrasts. To recalculate screening and ranking metrics at the molecule level, first merge the matching prediction banks, split files, and index tables from the author evidence archive into the existing `replay_project/` directory, preserving its paths. Use a disposable copy for this replay so molecule-level outputs stay local.
 
 ```bash
 python replay_project/revision_final_scientific_closure/scripts/recompute_screening_strategies.py
